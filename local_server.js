@@ -1593,6 +1593,17 @@ function handleHttp(reqText, sock, bodyText) {
 
     if (pathname === '/mod/ping') return jsonResp(sock, { ok: true, uid: curAcc().uid });
 
+    /* PING_ROUTE_OK */
+    if (pathname === "/ping" || String(pathname).startsWith("/ping?")) {
+      const body = "ok";
+      if (typeof res !== "undefined" && res.writeHead) {
+        res.writeHead(200, {"Content-Type":"text/plain"}); res.end(body); return;
+      }
+      if (typeof socket !== "undefined" && socket.write) {
+        socket.write("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok");
+        socket.end(); return;
+      }
+    }
     if (pathname === '/mod/state') {
         const a = curAcc();
         const mMeta = mapMeta(a.sid);
