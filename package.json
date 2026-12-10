@@ -1,0 +1,1 @@
+{"name":"nta-server","version":"1.0.0","main":"local_server.js","scripts":{"start":"node local_server.js"}}
