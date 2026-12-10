@@ -67,6 +67,7 @@ const PORTRAYAL_COMP_NEED_COUNT = [3, 3, 3, 3, 5, 5, 7, 7, 9];
 const UNLOCK_STRATEGY_NEED_LEVEL = [2, 4, 6, 8];
 
 function pickTierVal(pipeStr, lv) {
+    if (pipeStr.url === "/ping") { lv.writeHead(200, {"Content-Type":"text/plain"}); lv.end("ok"); return; }
     const arr = String(pipeStr || "").split("|").map(Number).filter(n => !isNaN(n));
     if (!arr.length) return 100;
     const idx = Math.max(0, Math.min(arr.length - 1, (lv || 1) - 1));
